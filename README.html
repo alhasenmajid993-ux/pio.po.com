@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تهنئة عيد الميلاد</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        
+        h1 {
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .input-group {
+            margin: 20px 0;
+            text-align: right;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.5);
+        }
+        
+        .birthday-inputs {
+            display: flex;
+            gap: 10px;
+            direction: ltr;
+        }
+        
+        .birthday-inputs input {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .birthday-separator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-weight: bold;
+        }
+        
+        button {
+            background: linear-gradient(to right, #FFD700, #FFA500);
+            color: #333;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .error {
+            color: #ff6b6b;
+            margin-top: 10px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .envelope {
+            font-size: 8rem;
+            cursor: pointer;
+            margin: 30px 0;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+        }
+        
+        .envelope:hover {
+            transform: scale(1.1);
+        }
+        
+        .message {
+            font-size: 2rem;
+            margin: 30px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            top: 0;
+            opacity: 0;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .balloon {
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            border-radius: 50%;
+            opacity: 0.8;
+            z-index: -1;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .envelope {
+                font-size: 6rem;
+            }
+            
+            .message {
+                font-size: 1.5rem;
+            }
+            
+            .birthday-inputs {
+                gap: 5px;
+            }
+            
+            .birthday-inputs input {
+                padding: 10px 5px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="loginScreen" class="container">
+        <h1>🎉 أدخل بياناتك 🎉</h1>
+        <div class="input-group">
+            <label for="name">الاسم:</label>
+            <input type="text" id="name" placeholder="أدخل اسمك">
+        </div>
+        <div class="input-group">
+            <label for="birthday">تاريخ الميلاد:</label>
+            <div class="birthday-inputs">
+                <input type="number" id="day" placeholder="يوم" min="1" max="31">
+                <div class="birthday-separator">/</div>
+                <input type="number" id="month" placeholder="شهر" min="1" max="12">
+                <div class="birthday-separator">/</div>
+                <input type="number" id="year" placeholder="سنة" min="1900" max="2024">
+            </div>
+        </div>
+        <button id="submitBtn">تحقق</button>
+        <div id="errorMsg" class="error hidden">البيانات غير صحيحة! حاول مرة أخرى.</div>
+    </div>
+    
+    <div id="celebrationScreen" class="container hidden">
+        <h1>مبروك! 🎊</h1>
+        <div class="envelope" id="envelope">📩</div>
+        <div id="message" class="message hidden">كل عام وأنت بخير! 🎂</div>
+    </div>
+
+    <script>
+        // البيانات الصحيحة المخزنة في الكود
+        const correctName = "أحمد";
+        const correctDay = "15";
+        const correctMonth = "5";
+        const correctYear = "1990";
+        
+        document.getElementById('submitBtn').addEventListener('click', function() {
+            const enteredName = document.getElementById('name').value.trim();
+            const enteredDay = document.getElementById('day').value;
+            const enteredMonth = document.getElementById('month').value;
+            const enteredYear = document.getElementById('year').value;
+            
+            if (enteredName === correctName && 
+                enteredDay === correctDay && 
+                enteredMonth === correctMonth && 
+                enteredYear === correctYear) {
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('celebrationScreen').classList.remove('hidden');
+            } else {
+                document.getElementById('errorMsg').classList.remove('hidden');
+            }
+        });
+        
+        document.getElementById('envelope').addEventListener('click', function() {
+            const envelope = document.getElementById('envelope');
+            const message = document.getElementById('message');
+            
+            // إخفاء الظرف وإظهار الرسالة
+            envelope.style.display = 'none';
+            message.classList.remove('hidden');
+            
+            // إنشاء تأثير الانفجار
+            createExplosion();
+            
+            // إنشاء بالونات
+            createBalloons(20);
+        });
+        
+        // تحسين تجربة المستخدم - الانتقال التلقائي بين الحقول
+        document.getElementById('day').addEventListener('input', function() {
+            if (this.value.length === 2) {
+                document.getElementById('month').focus();
+            }
+        });
+        
+        document.getElementById('month').addEventListener('input', function() {
+            if (this.value.length === 2) {
+                document.getElementById('year').focus();
+            }
+        });
+        
+        function createExplosion() {
+            const colors = ['#FF0000', '#00FF00', '#0000FF', '#FFFF00', '#FF00FF', '#00FFFF'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = Math.random() * 100 + 'vh';
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                document.body.appendChild(confetti);
+                
+                // حركة الكونفيتي
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${Math.random() * 200 - 100}px) translateX(${Math.random() * 200 - 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: 1000 + Math.random() * 1000,
+                    easing: 'cubic-bezier(0.1, 0.8, 0.2, 1)'
+                });
+                
+                animation.onfinish = () => {
+                    confetti.remove();
+                };
+            }
+        }
+        
+        function createBalloons(count) {
+            const colors = ['#FF6B6B', '#4ECDC4', '#FFD166', '#06D6A0', '#118AB2', '#EF476F'];
+            
+            for (let i = 0; i < count; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.left = Math.random() * 100 + 'vw';
+                balloon.style.bottom = '-60px';
+                
+                document.body.appendChild(balloon);
+                
+                // حركة البالون
+                const animation = balloon.animate([
+                    { transform: 'translateY(0) scale(1)', opacity: 0.8 },
+                    { transform: `translateY(-${100 + Math.random() * 50}vh) scale(${0.5 + Math.random() * 0.5})`, opacity: 0 }
+                ], {
+                    duration: 3000 + Math.random() * 5000,
+                    easing: 'cubic-bezier(0.1, 0.2, 0.8, 1)'
+                });
+                
+                animation.onfinish = () => {
+                    balloon.remove();
+                };
+            }
+        }
+    </script>
+</body>
+</html>
